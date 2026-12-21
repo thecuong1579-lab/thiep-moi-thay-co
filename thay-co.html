@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thư Mời Kỷ Yếu - 12 Toán 2 | THPT Chuyên Nguyễn Trãi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#1e325c',
+            gold: '#c5a059',
+            goldLight: '#e0c482',
+            cream: '#fdfbf7',
+          },
+          fontFamily: {
+            serifDisplay: ['"Playfair Display"', 'serif'],
+            serifClassic: ['"Cormorant Garamond"', 'serif'],
+            sansBody: ['"Be Vietnam Pro"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f4f1ea;
+      background-image: radial-gradient(#d8d0c0 0.7px, transparent 0.7px);
+      background-size: 18px 18px;
+      color: #1e325c;
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+    /* Khung viền góc cổ điển giống thiệp gốc */
+    .ornate-box {
+      position: relative;
+      border: 2px solid #c5a059;
+      background-color: #fdfbf7;
+    }
+    .ornate-box::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid #d9bf82;
+      pointer-events: none;
+    }
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 2px solid #c5a059;
+      pointer-events: none;
+    }
+    .corner-tl { top: -4px; left: -4px; border-right: 0; border-bottom: 0; }
+    .corner-tr { top: -4px; right: -4px; border-left: 0; border-bottom: 0; }
+    .corner-bl { bottom: -4px; left: -4px; border-right: 0; border-top: 0; }
+    .corner-br { bottom: -4px; right: -4px; border-left: 0; border-top: 0; }
+
+    /* Canvas pháo hoa phủ toàn màn hình */
+    #fireworksCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    #fireworksCanvas.active {
+      opacity: 1;
+    }
+
+    /* Nền tối nhẹ khi pháo hoa bắn để nổi bật ánh sáng */
+    #fireworksBackdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 20, 38, 0.55);
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+    #fireworksBackdrop.active {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-8 px-4 flex flex-col items-center justify-center">
+
+  <!-- Nền tối nhẹ & Canvas Pháo hoa -->
+  <div id="fireworksBackdrop"></div>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- Thẻ Thư Mời Chính -->
+  <main class="max-w-3xl w-full bg-cream shadow-2xl rounded-sm overflow-hidden border border-gold/40">
+
+    <!-- Ảnh bìa kỷ yếu -->
+    <div class="relative w-full bg-navy/10 overflow-hidden">
+      <img
+        src="gia-huy.jpg"
+       
+        class="w-full h-auto max-h-[520px] object-cover object-top block"
+      />
+      <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-cream to-transparent"></div>
+    </div>
+
+    <!-- Nội dung chính -->
+    <div class="px-6 sm:px-10 pt-4 pb-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+      <!-- Cột trái: Tiêu đề, Thời gian, Địa điểm -->
+      <div class="md:col-span-5 text-center flex flex-col items-center">
+        <p class="tracking-[0.25em] text-sm uppercase text-navy/80 font-light">Thư mời</p>
+        <h1 class="font-serifDisplay text-5xl sm:text-6xl font-bold text-navy tracking-wide mt-1">
+          KỶ YẾU
+        </h1>
+
+        <!-- Đường kẻ trang trí -->
+        <div class="flex items-center justify-center gap-2 w-40 my-5">
+          <div class="h-px bg-navy/40 flex-1"></div>
+          <span class="text-gold text-xs">◆</span>
+          <div class="h-px bg-navy/40 flex-1"></div>
+        </div>
+
+        <div class="space-y-5 text-navy">
+          <div>
+            <h2 class="text-xs font-semibold tracking-[0.2em] uppercase underline underline-offset-4 decoration-gold">
+              Thời gian
+            </h2>
+            <p class="text-lg font-medium mt-2">8:30 AM</p>
+            <p class="text-base tracking-wider text-navy/85">27.12.2026</p>
+          </div>
+
+          <div>
+            <h2 class="text-xs font-semibold tracking-[0.2em] uppercase underline underline-offset-4 decoration-gold">
+              Địa điểm
+            </h2>
+            <p class="text-base font-medium mt-2 leading-relaxed">
+              Trường THPT chuyên<br />Nguyễn Trãi
+            </p>
+          </div>
+        </div>
+
+        <!-- Biểu tượng mũ tốt nghiệp -->
+        <svg class="w-16 h-10 text-navy/70 mt-6" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M32 6L6 18L32 30L58 18L32 6Z" stroke-linejoin="round" />
+          <path d="M16 23V32C16 32 22 36 32 36C42 36 48 32 48 32V23" stroke-linecap="round" />
+          <path d="M58 18V31" stroke-linecap="round" />
+          <circle cx="58" cy="33" r="2" fill="currentColor" />
+        </svg>
+      </div>
+
+      <!-- Cột phải: Khung lời mời cổ điển -->
+      <div class="md:col-span-7">
+        <div class="ornate-box p-8 sm:p-10 text-center">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+
+          <p class="font-serifClassic text-xl sm:text-2xl leading-relaxed text-navy">
+            Trân trọng kính mời thầy cô đến tham dự Buổi chụp ảnh kỷ yếu cùng tập thể lớp
+            <strong class="font-semibold">12 Toán 2</strong>
+          </p>
+
+          <p class="font-serifClassic text-xl sm:text-2xl leading-relaxed text-navy mt-6">
+            Rất mong được các thầy cô quan tâm tới sự kiện đặc biệt này.
+          </p>
+
+          <p class="font-serifClassic italic text-2xl text-navy mt-8">
+            Trân trọng
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thanh Đếm ngược -->
+    <div class="bg-navy text-cream py-6 px-4 text-center">
+      <p class="text-xs uppercase tracking-[0.25em] text-goldLight mb-3">
+        Đếm ngược đến ngày chụp ảnh kỷ yếu
+      </p>
+      <div id="countdown" class="flex justify-center gap-4 sm:gap-8">
+        <div>
+          <span id="days" class="font-serifDisplay text-2xl sm:text-4xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-widest text-cream/70">Ngày</span>
+        </div>
+        <div class="text-gold text-2xl sm:text-3xl self-start">:</div>
+        <div>
+          <span id="hours" class="font-serifDisplay text-2xl sm:text-4xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-widest text-cream/70">Giờ</span>
+        </div>
+        <div class="text-gold text-2xl sm:text-3xl self-start">:</div>
+        <div>
+          <span id="minutes" class="font-serifDisplay text-2xl sm:text-4xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-widest text-cream/70">Phút</span>
+        </div>
+        <div class="text-gold text-2xl sm:text-3xl self-start">:</div>
+        <div>
+          <span id="seconds" class="font-serifDisplay text-2xl sm:text-4xl font-bold block">00</span>
+          <span class="text-[11px] uppercase tracking-widest text-cream/70">Giây</span>
+        </div>
+      </div>
+    </div>
+
+   
+   <!-- Khu vực Tương tác: Xác nhận tham dự -->
+<div class="p-8 text-center bg-cream border-t border-gold/30">
+  <h3 class="font-serifDisplay text-2xl font-bold text-navy mb-2">Xác Nhận Tham Dự</h3>
+  <p class="text-sm text-navy/75 mb-6">
+    Sự hiện diện của thầy cô là niềm vinh hạnh lớn đối với tập thể lớp 12 Toán 2.
+  </p>
+
+  <button
+    type="button"
+    id="confirmBtn"
+    class="px-8 py-3 bg-navy text-cream font-medium text-base tracking-wide rounded-sm hover:bg-navy/90 active:scale-95 transition shadow-md cursor-pointer"
+  >
+    🎆 Xác nhận tham dự
+  </button>
+
+  <!-- Thông báo cảm ơn sau khi ấn -->
+  <div id="rsvpSuccess" class="hidden mt-6 p-5 bg-gold/15 border border-gold rounded-sm max-w-md mx-auto">
+    <p class="font-semibold text-navy text-lg">
+      Cảm ơn thầy cô đã xác nhận tham dự! 🎉
+    </p>
+    <p class="text-sm text-navy/80 mt-2">
+      Tập thể lớp 12 Toán 2 rất mong được đón tiếp thầy cô vào lúc 8:30 AM ngày 27/12/2026!
+    </p>
+  </div>
+</div>
+      </form>
+
+      <!-- Thông báo sau khi xác nhận -->
+      <div id="rsvpSuccess" class="hidden mt-6 p-4 bg-gold/15 border border-gold rounded-sm max-w-md mx-auto">
+        <p class="font-semibold text-navy" id="successTitle"></p>
+        <p class="text-sm text-navy/80 mt-1">
+          Tập thể lớp 12 Toán 2 rất mong được đón tiếp thầy cô vào lúc 8:30 AM ngày 27/12/2026!
+        </p>
+        <button
+          type="button"
+          id="replayFireworks"
+          class="mt-3 text-xs underline text-navy hover:text-gold font-medium cursor-pointer"
+        >
+          Bắn pháo hoa lại
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mt-6 text-xs text-navy/60 text-center">
+    © 2026 Tập thể lớp 12 Toán 2 • Trường THPT chuyên Nguyễn Trãi
+  </footer>
+
+  <script>
+    // 1. Đếm ngược tới 8:30 AM ngày 27/12/2026
+    const targetDate = new Date('2026-12-27T08:30:00+07:00').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        document.getElementById('countdown').innerHTML =
+          '<p class="font-serifDisplay text-xl text-goldLight">Buổi chụp ảnh kỷ yếu đang diễn ra!</p>';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // 2. Hệ thống Pháo Hoa (HTML5 Canvas)
+    const canvas = document.getElementById('fireworksCanvas');
+    const backdrop = document.getElementById('fireworksBackdrop');
+    const ctx = canvas.getContext('2d');
+
+    let cw = (canvas.width = window.innerWidth);
+    let ch = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+    });
+
+    const colors = [
+      '#ffd166', // Vàng gold
+      '#ef476f', // Đỏ hồng
+      '#06d6a0', // Xanh ngọc
+      '#118ab2', // Xanh dương sáng
+      '#ffffff', // Trắng ánh kim
+      '#ff9f1c', // Cam sáng
+      '#c77dff', // Tím nhạt
+    ];
+
+    class Rocket {
+      constructor(x, targetY) {
+        this.x = x;
+        this.y = ch;
+        this.targetY = targetY;
+        this.speed = Math.random() * 4 + 10;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.trail = [];
+        this.exploded = false;
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 6) this.trail.shift();
+        this.y -= this.speed;
+        this.speed *= 0.98;
+
+        if (this.y <= this.targetY || this.speed < 2) {
+          this.exploded = true;
+          createExplosion(this.x, this.y, this.color);
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        if (this.trail.length > 0) {
+          ctx.moveTo(this.trail[0].x, this.trail[0].y);
+          ctx.lineTo(this.x, this.y);
+        }
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
+    }
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 1.5;
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.friction = 0.96;
+        this.gravity = 0.08;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.015 + 0.01;
+        this.radius = Math.random() * 2 + 1.2;
+      }
+
+      update() {
+        this.vx *= this.friction;
+        this.vy *= this.friction;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    let rockets = [];
+    let particles = [];
+    let animationId = null;
+    let launchInterval = null;
+
+    function createExplosion(x, y, baseColor) {
+      const count = 65;
+      for (let i = 0; i < count; i++) {
+        const useAlt = Math.random() > 0.7;
+        const color = useAlt ? '#ffffff' : baseColor;
+        particles.push(new Particle(x, y, color));
+      }
+    }
+
+    function launchRandomRocket() {
+      const x = Math.random() * (cw * 0.7) + cw * 0.15;
+      const targetY = Math.random() * (ch * 0.35) + ch * 0.12;
+      rockets.push(new Rocket(x, targetY));
+    }
+
+    function animateFireworks() {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        rockets[i].update();
+        rockets[i].draw();
+        if (rockets[i].exploded) rockets.splice(i, 1);
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        particles[i].update();
+        particles[i].draw();
+        if (particles[i].alpha <= 0) particles.splice(i, 1);
+      }
+
+      if (rockets.length > 0 || particles.length > 0 || launchInterval !== null) {
+        animationId = requestAnimationFrame(animateFireworks);
+      } else {
+        ctx.clearRect(0, 0, cw, ch);
+        canvas.classList.remove('active');
+        backdrop.classList.remove('active');
+        animationId = null;
+      }
+    }
+
+    function startFireworksShow(durationMs = 5000) {
+      // Hủy phiên cũ nếu đang chạy
+      if (launchInterval) clearInterval(launchInterval);
+      if (animationId) cancelAnimationFrame(animationId);
+
+      canvas.classList.add('active');
+      backdrop.classList.add('active');
+
+      // Bắn ngay 3 quả đầu tiên
+      launchRandomRocket();
+      setTimeout(launchRandomRocket, 250);
+      setTimeout(launchRandomRocket, 500);
+
+      // Tiếp tục bắn đều đặn
+      launchInterval = setInterval(launchRandomRocket, 450);
+
+      animateFireworks();
+
+      setTimeout(() => {
+        clearInterval(launchInterval);
+        launchInterval = null;
+      }, durationMs);
+    }
+
+    // 3. Xử lý nút Xác nhận tham dự
+// 3. Xử lý nút Xác nhận tham dự (chỉ 1 nút duy nhất)
+const confirmBtn = document.getElementById('confirmBtn');
+const rsvpSuccess = document.getElementById('rsvpSuccess');
+
+confirmBtn.addEventListener('click', () => {
+  // Ẩn nút bấm và hiện lời cảm ơn
+  confirmBtn.classList.add('hidden');
+  rsvpSuccess.classList.remove('hidden');
+
+  // Kích hoạt pháo hoa 5 giây
+  startFireworksShow(5000);
+});
+  </script>
+</body>
+</html>
